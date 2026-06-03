@@ -15,9 +15,6 @@ class ActivityController extends Controller
         return view('activity-selection');
     }
 
-    /**
-     * Memproses data dengan Algoritma Activity Selection (Greedy)
-     */
     public function process(Request $request)
     {
         // Mengambil data array 'activities' yang dikirim dari Frontend (JavaScript)
@@ -43,10 +40,10 @@ class ActivityController extends Controller
         foreach ($activities as &$act) {
             // Jika waktu mulai aktivitas ini >= waktu selesai aktivitas sebelumnya
             if ($act['start'] >= $lastEndTime) {
-                $act['status'] = 'selected'; // Aktivitas diambil
-                $lastEndTime = $act['end'];  // Perbarui batas waktu ruang kosong
+                $act['status'] = 'selected'; 
+                $lastEndTime = $act['end'];  
             } else {
-                $act['status'] = 'rejected'; // Aktivitas ditolak karena bentrok
+                $act['status'] = 'rejected'; 
             }
         }
 
